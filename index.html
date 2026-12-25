@@ -1,0 +1,371 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071a32">
+<title>ONEWORLD - One World, One Community</title>
+
+<style>
+:root {
+  --bg:#f3f6fb;
+  --card:#ffffff;
+  --text:#10243d;
+  --muted:#718096;
+  --primary:#2563eb;
+  --border:#e2e8f0;
+}
+body.dark {
+  --bg:#071a32;
+  --card:#10243d;
+  --text:#f1f5f9;
+  --muted:#a8b8cc;
+  --border:#263c57;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:.2s;
+}
+header {
+  background:var(--card);
+  border-bottom:1px solid var(--border);
+  padding:14px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+.logo {
+  font-size:24px;
+  font-weight:900;
+  color:var(--primary);
+}
+.logo span {color:#38bdf8}
+.actions {display:flex;gap:8px}
+button {
+  border:0;
+  padding:10px 13px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:bold;
+}
+.tool {
+  background:var(--bg);
+  color:var(--text);
+  border:1px solid var(--border);
+}
+.primary {
+  background:var(--primary);
+  color:white;
+}
+.container {
+  max-width:720px;
+  margin:25px auto;
+  padding:0 14px 90px;
+}
+.welcome {
+  background:linear-gradient(120deg,#071a32,#2563eb);
+  color:white;
+  padding:28px 20px;
+  border-radius:18px;
+  margin-bottom:20px;
+}
+.welcome h1 {margin:0 0 10px;font-size:27px}
+.welcome p {color:#dbeafe;line-height:1.6}
+.card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:17px;
+  margin-bottom:17px;
+}
+h3 {margin-top:0}
+textarea {
+  width:100%;
+  min-height:90px;
+  resize:vertical;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px;
+  background:var(--bg);
+  color:var(--text);
+  font:inherit;
+}
+.post {
+  border-bottom:1px solid var(--border);
+  padding:15px 0;
+}
+.post:last-child {border:0}
+.post-head {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:12px;
+}
+.avatar {
+  width:40px;
+  height:40px;
+  background:#dbeafe;
+  color:#2563eb;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-weight:bold;
+}
+.post p {line-height:1.6}
+.post-actions {
+  display:flex;
+  gap:10px;
+  margin-top:12px;
+}
+.post-actions button {
+  background:var(--bg);
+  color:var(--text);
+}
+nav {
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  display:flex;
+  justify-content:space-around;
+  background:var(--card);
+  border-top:1px solid var(--border);
+  padding:10px 2px;
+  z-index:10;
+}
+nav button {
+  background:transparent;
+  color:var(--muted);
+  font-size:12px;
+  padding:7px 4px;
+}
+nav button.active {color:var(--primary)}
+.hidden {display:none}
+footer {
+  text-align:center;
+  color:var(--muted);
+  padding:20px;
+  font-size:12px;
+}
+@media(min-width:700px) {
+  .container {margin-top:35px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🌐 ONE<span>WORLD</span></div>
+  <div class="actions">
+    <button class="tool" onclick="toggleLanguage()">🌍 <span id="lang">EN</span></button>
+    <button class="tool" onclick="toggleTheme()" id="themeBtn">🌙</button>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="welcome">
+    <h1 id="welcomeTitle">One World. One Community.</h1>
+    <p id="welcomeText">
+      Connect with people, share your world and discover new communities.
+      Beyond borders, together.
+    </p>
+    <button class="primary" onclick="showSection('feed')"
+      id="exploreBtn">Explore the World</button>
+  </section>
+
+  <section id="feed">
+    <div class="card">
+      <h3 id="createTitle">Create a Post</h3>
+      <textarea id="postInput"
+        placeholder="What's happening around the world?"></textarea>
+      <br><br>
+      <button class="primary" onclick="createPost()" id="postBtn">
+        + Publish Post
+      </button>
+    </div>
+
+    <div class="card">
+      <h3 id="feedTitle">🌍 Global Feed</h3>
+      <div id="posts">
+        <article class="post">
+          <div class="post-head">
+            <div class="avatar">OW</div>
+            <div>
+              <strong>ONEWORLD Team</strong><br>
+              <small>Welcome to our community</small>
+            </div>
+          </div>
+          <p>
+            Welcome to ONEWORLD! A place where people from every country
+            can connect, share and grow together. 🌍
+          </p>
+          <div class="post-actions">
+            <button onclick="likePost(this)">♡ Like 0</button>
+            <button onclick="alert('Comments coming soon!')">💬 Comment</button>
+            <button onclick="sharePost()">↗ Share</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="explore" class="card hidden">
+    <h3>🌎 Explore</h3>
+    <p>Discover people and communities around the world.</p>
+    <p>Coming soon: Global search and trending topics.</p>
+  </section>
+
+  <section id="messages" class="card hidden">
+    <h3>💬 Messages</h3>
+    <p>Connect and communicate with people worldwide.</p>
+    <p>Private messaging is coming soon.</p>
+  </section>
+
+  <section id="profile" class="card hidden">
+    <h3>👤 My Profile</h3>
+    <p>Welcome to your ONEWORLD profile.</p>
+    <p>Account registration is coming soon.</p>
+  </section>
+
+  <footer>
+    ONEWORLD © 2026<br>
+    One World. One Community. 🌍
+  </footer>
+
+</main>
+
+<nav>
+  <button class="active" onclick="showSection('feed',this)">🏠<br>
+    <span data-en="Home" data-am="ቤት">Home</span></button>
+  <button onclick="showSection('explore',this)">🔎<br>
+    <span data-en="Explore" data-am="ፈልግ">Explore</span></button>
+  <button onclick="showSection('feed',this)">➕<br>
+    <span data-en="Create" data-am="ፍጠር">Create</span></button>
+  <button onclick="showSection('messages',this)">💬<br>
+    <span data-en="Messages" data-am="መልዕክቶች">Messages</span></button>
+  <button onclick="showSection('profile',this)">👤<br>
+    <span data-en="Profile" data-am="ፕሮፋይል">Profile</span></button>
+</nav>
+
+<script>
+let language = "en";
+
+function toggleTheme() {
+  document.body.classList.toggle("dark");
+  document.getElementById("themeBtn").textContent =
+    document.body.classList.contains("dark") ? "☀️" : "🌙";
+}
+
+function showSection(id,btn) {
+  ["feed","explore","messages","profile"].forEach(section=>{
+    document.getElementById(section).classList.add("hidden");
+  });
+
+  document.getElementById(id).classList.remove("hidden");
+
+  document.querySelectorAll("nav button").forEach(b=>{
+    b.classList.remove("active");
+  });
+
+  if(btn) btn.classList.add("active");
+}
+
+function createPost() {
+  const input = document.getElementById("postInput");
+  const value = input.value.trim();
+
+  if(!value) {
+    alert("Please write something first!");
+    return;
+  }
+
+  const post = document.createElement("article");
+  post.className = "post";
+
+  const head = document.createElement("div");
+  head.className = "post-head";
+  head.innerHTML = '<div class="avatar">ME</div><strong>My Post</strong>';
+
+  const content = document.createElement("p");
+  content.textContent = value;
+
+  const actions = document.createElement("div");
+  actions.className = "post-actions";
+  actions.innerHTML =
+    '<button onclick="likePost(this)">♡ Like 0</button>' +
+    '<button onclick="alert(\'Comments coming soon!\')">💬 Comment</button>' +
+    '<button onclick="sharePost()">↗ Share</button>';
+
+  post.append(head,content,actions);
+  document.getElementById("posts").prepend(post);
+  input.value = "";
+}
+
+function likePost(button) {
+  let count = Number(button.dataset.count || 0);
+  count++;
+  button.dataset.count = count;
+  button.textContent = "♥ Like " + count;
+}
+
+function sharePost() {
+  if(navigator.share) {
+    navigator.share({
+      title:"ONEWORLD",
+      text:"One World. One Community."
+    });
+  } else {
+    alert("ONEWORLD - One World. One Community.");
+  }
+}
+
+function toggleLanguage() {
+  language = language === "en" ? "am" : "en";
+
+  document.getElementById("lang").textContent =
+    language.toUpperCase();
+
+  document.getElementById("welcomeTitle").textContent =
+    language === "am" ? "አንድ ዓለም። አንድ ማህበረሰብ።" :
+    "One World. One Community.";
+
+  document.getElementById("welcomeText").textContent =
+    language === "am" ?
+    "ከሰዎች ጋር ተገናኝ፣ ሃሳብህን አጋራ፣ አዳዲስ ማህበረሰቦችን እወቅ።" :
+    "Connect with people, share your world and discover new communities. Beyond borders, together.";
+
+  document.getElementById("createTitle").textContent =
+    language === "am" ? "ፖስት ፍጠር" : "Create a Post";
+
+  document.getElementById("feedTitle").textContent =
+    language === "am" ? "🌍 የዓለም ፖስቶች" : "🌍 Global Feed";
+
+  document.getElementById("postBtn").textContent =
+    language === "am" ? "+ ፖስት አትም" : "+ Publish Post";
+
+  document.getElementById("exploreBtn").textContent =
+    language === "am" ? "ዓለምን አስስ" : "Explore the World";
+
+  document.querySelectorAll("nav span").forEach(el=>{
+    el.textContent = el.dataset[language];
+  });
+
+  document.getElementById("postInput").placeholder =
+    language === "am" ?
+    "በዓለም ላይ ምን እየተፈጠረ ነው?" :
+    "What's happening around the world?";
+}
+</script>
+
+</body>
+</html>
